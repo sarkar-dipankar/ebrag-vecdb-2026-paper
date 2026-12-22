@@ -1,5 +1,7 @@
 # An Input-Regime Audit of Conflict Detection for Retrieval-Augmented Generation
 
+[![Latest release](https://img.shields.io/github/v/release/sarkar-dipankar/ebrag-vecdb-2026-paper?sort=semver)](https://github.com/sarkar-dipankar/ebrag-vecdb-2026-paper/releases) [![License](https://img.shields.io/github/license/sarkar-dipankar/ebrag-vecdb-2026-paper)](LICENSE)
+
 Reproducibility artefacts for the paper submitted to **VecDB @ VLDB 2026** (The 2nd
 Workshop on Vector Databases).
 
@@ -143,6 +145,15 @@ pytest tests/test_c4_render_tables.py -q
 ```
 
 (9 tests, runs in ~1s.)
+
+## Releasing
+
+To cut a release:
+
+1. Move the entries under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) into a new `## [X.Y.Z] - YYYY-MM-DD` section and add its compare link.
+2. Tag that commit `vX.Y.Z` and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The release workflow then creates the GitHub Release with that CHANGELOG section as its notes. It fails if the section is missing.
 
 ## Citation
 
