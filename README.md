@@ -6,7 +6,7 @@ Reproducibility artefacts for the paper submitted to **VecDB @ VLDB 2026** (The 
 Workshop on Vector Databases).
 
 - **Paper:** [paper/main.pdf](paper/main.pdf)
-- **Author:** Dipankar Sarkar, Skelf Research — `dipankar@skelfresearch.com`
+- **Author:** Dipankar Sarkar, Skelf Research
 - **Venue:** [VecDB@VLDB2026](https://vecdb-ws.github.io/vldb2026/)
 
 ## What this repository contains
