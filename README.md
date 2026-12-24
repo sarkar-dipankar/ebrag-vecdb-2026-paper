@@ -138,13 +138,15 @@ corpus=100, k=5, recall@k=0.87
 
 ## Tests
 
-The LaTeX table renderers are pure (dict in, str out) and unit-tested:
+The LaTeX table renderers are pure (dict in, str out) and unit-tested. The suite also checks
+that all seven committed tables match the JSON reports byte for byte, and that the README
+headline retrieval numbers match their report:
 
 ```bash
-pytest tests/test_c4_render_tables.py -q
+pytest -q
 ```
 
-(9 tests, runs in ~1s.)
+These checks use only pytest and the standard library; no model downloads or API calls are needed.
 
 ## Releasing
 

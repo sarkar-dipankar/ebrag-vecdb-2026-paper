@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Tests that the committed paper tables and README numbers match the JSON artefacts (#5).
+
 ### Changed
 - Paper: restructured the conclusion and limitations for readability.
 
