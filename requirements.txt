@@ -2,25 +2,25 @@
 # Pin major versions to match the environment the paper was run in.
 
 # Detector backends
-torch>=2.1
-transformers>=4.40
-sentence-transformers>=2.7
-numpy>=1.26
+torch>=2.14.1
+transformers>=5.20.2
+sentence-transformers>=6.3.0
+numpy>=2.2.6
 
 # Vector index (small-corpus path uses exact cosine over numpy)
-usearch>=2.9
+usearch>=2.26.5
 
 # LLM-as-judge client (Ollama Cloud uses the OpenAI-compatible chat API)
-openai>=1.30
+openai>=3.74.1
 
 # Data
-datasets>=2.19          # copenlu/fever_gold_evidence
-rank_bm25>=0.2          # sparse retrieval baseline
+datasets>=5.2.0          # copenlu/fever_gold_evidence
+rank_bm25>=0.2.2          # sparse retrieval baseline
 
 # Config + logging
-pydantic>=2.6
-pydantic-settings>=2.2
-structlog>=24.1
+pydantic>=2.14.4
+pydantic-settings>=2.15.0
+structlog>=26.1.0
 
 # Tests
-pytest>=8.0
+pytest>=9.2.0
