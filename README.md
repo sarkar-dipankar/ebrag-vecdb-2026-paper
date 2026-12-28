@@ -35,13 +35,17 @@ Workshop on Vector Databases).
 │   └── benchmarks/
 │       ├── conflict_loaders.py    FEVER, HotpotQA-conflict loaders
 │       ├── sweeps.py              the 10-model DEFAULT_SWEEP definition
-│       └── experiments/c4_*.py    the 9 experiment scripts + table renderer
+│       └── experiments/c4_*.py    11 C4 experiment modules + table renderer
 ├── tests/                  unit tests for the table renderers
 ├── requirements.txt        runtime dependencies
 └── LICENSE                 MIT
 ```
 
-## The five experiments behind the paper
+## C4 experiment modules
+
+The repository contains 11 C4 experiment modules and a separate table renderer. Eight
+modules produce the experiments reported in the paper; the other modules provide pilots
+and probe data used to investigate answer-relevance framing.
 
 | Section | Script | JSON artefact | Rendered table |
 |---|---|---|---|
@@ -54,6 +58,16 @@ Workshop on Vector Databases).
 | §10 FEVER external validation | `c4_fever_validation.py` | `c4_fever_validation.json` | `c4_fever.tex` |
 | §11 Vector-retrieval realism | `c4_retrieval_realism.py` | `c4_retrieval_realism.json` | `c4_retrieval_realism.tex` |
 
+The additional modules are:
+
+- `c4_conflict_detection.py` runs a model over curated passage pairs and reports
+  contradiction precision, recall, F1, per-category accuracy, and selected error rates.
+- `c4_probes.py` deterministically builds the expanded answer-relevance probe set; it
+  makes no model or network calls.
+- `c4_answer_relevance.py` judges each expanded probe as bare pairwise NLI and with its
+  question, then compares both conditions against the answer-relevant gold labels across
+  one or more models.
+
 ## Reproducing the results
 
 ### 1. Install
@@ -61,6 +75,7 @@ Workshop on Vector Databases).
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -92,7 +107,9 @@ python -m ebrag.benchmarks.experiments.c4_retrieval_realism 50 gpt-oss:20b
 python -m ebrag.benchmarks.experiments.c4_sweep 63
 ```
 
-Each script writes a JSON artefact to `benchmarks/reports/`.
+Experiment scripts write generated JSON artefacts to `benchmarks/reports/`. The committed
+JSON artefacts and table renderer use `reports/`; the path mismatch is tracked in
+[issue #3](https://github.com/sarkar-dipankar/ebrag-vecdb-2026-paper/issues/3).
 
 ### 4. Re-render the LaTeX tables
 
