@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- README now reflects the 11 C4 experiment modules and table renderer, describes the
+  answer-relevance pilot modules, distinguishes generated output from committed report
+  paths, and documents Windows virtual environment activation (#7).
+
 ### Added
 - Tests that the committed paper tables and README numbers match the JSON artefacts (#5).
 
